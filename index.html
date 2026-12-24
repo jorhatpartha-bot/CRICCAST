@@ -315,7 +315,7 @@ button:active{transform:scale(.96)}
         <button onclick="createNewRoom()" class="py-3 rounded-xl bg-slate-800 text-sm font-bold text-slate-300">New</button>
       </div>
     </div>
-    <div class="space-y-2"><div class="text-white font-bold">Scorer PIN</div><input id="pinNew" type="password" inputmode="numeric" class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white p-3" placeholder="4 digit, khali = band"><button onclick="setPin()" class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white p-3">PIN save karein</button></div>
+    <div class="space-y-2"><div class="text-white font-bold">Scorer PIN</div><input id="pinNew" type="password" inputmode="numeric" class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white p-3" placeholder="4 digits, empty = off"><button onclick="setPin()" class="w-full rounded-xl bg-slate-900 border border-slate-700 text-white p-3">Save PIN</button></div>
 <button onclick="closeSettings();openRemote()" class="w-full rounded-xl bg-amber-500 text-slate-950 font-bold p-4">YouTube Live controls</button>
 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
       <div class="text-sm font-bold text-slate-300">Web link</div>
@@ -573,7 +573,7 @@ button:active{transform:scale(.96)}
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-2.5 shadow-xl">
             <div class="flex items-center justify-between">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-400">
-                    <i class="fa-solid fa-baseball mr-1"></i> Bowlers List & Figures (गेंदबाज़ों का रिकॉर्ड)
+                    <i class="fa-solid fa-baseball mr-1"></i> Bowlers List & Figures 
                 </h3>
                 <button onclick="openBowlerModal()" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-[11px] font-bold text-white">
                     + Change Bowler
@@ -585,7 +585,7 @@ button:active{transform:scale(.96)}
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 space-y-3 text-xs">
             <div class="font-extrabold text-amber-400">YouTube Channel Logo</div>
             <input type="file" accept="image/*" onchange="uploadLogo(this)" class="w-full text-slate-300">
-            <button onclick="removeLogo()" class="px-3 py-1.5 rounded-lg bg-slate-700 font-bold text-white">Logo hatayein</button>
+            <button onclick="removeLogo()" class="px-3 py-1.5 rounded-lg bg-slate-700 font-bold text-white">Remove logo</button>
             <div class="font-extrabold text-amber-400 border-t border-slate-800 pt-3">Full Screen Cards</div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="showCard('bat')" class="px-3 py-2 rounded-lg bg-emerald-600 font-bold text-white">Batting Scorecard</button>
@@ -660,9 +660,9 @@ button:active{transform:scale(.96)}
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
-                        <i class="fa-solid fa-users mr-1"></i> Playing XI Squads (दोनों टीम की प्लेइंग 11)
+                        <i class="fa-solid fa-users mr-1"></i> Playing XI Squads 
                     </h3>
-                    <p class="text-[11px] text-slate-400">पहले से प्लेयर लिस्ट डालें और मैच में तुरंत चुनें (Quick Select)</p>
+                    <p class="text-[11px] text-slate-400">Save the player list first, then pick quickly during the match</p>
                 </div>
                 <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
                     <button onclick="switchSquadTab('A')" id="squadTabA" class="px-3 py-1 rounded-lg font-bold bg-blue-600 text-white">Team A XI</button>
@@ -674,14 +674,14 @@ button:active{transform:scale(.96)}
             <div id="squadInputsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span id="squadSaveStatus" class="text-[11px] text-slate-400">11 खिलाड़ियों की सूची सेव करें</span>
+                <span id="squadSaveStatus" class="text-[11px] text-slate-400">Save the list of 11 players</span>
                 <button onclick="savePlayingXI()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider shadow">
                     <i class="fa-solid fa-floppy-disk mr-1"></i> Save Playing XI
                 </button>
             </div>
 
             <div class="border-t border-slate-800 pt-3 flex flex-wrap items-center gap-2 text-xs">
-                <span class="text-slate-400 font-bold">Overlay par Playing XI dikhayein:</span>
+                <span class="text-slate-400 font-bold">Show Playing XI on overlay:</span>
                 <button onclick="showLineup('A')" data-xi="A" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold">Team A</button>
                 <button onclick="showLineup('B')" data-xi="B" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold">Team B</button>
                 <button onclick="hideLineup()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold">Hide</button>
@@ -690,19 +690,19 @@ button:active{transform:scale(.96)}
             <!-- Quick Assign From Saved XI to Striker / Non-Striker / Bowler -->
             <div class="border-t border-slate-800 pt-3 space-y-2 text-xs">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                    Quick Pick From XI (लिस्ट से सीधे बल्लेबाज़ या गेंदबाज़ चुनें)
+                    Quick Pick From XI 
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div>
-                        <label class="block text-[10px] text-amber-400 font-bold mb-1">STRIKER (स्ट्राइकर)</label>
+                        <label class="block text-[10px] text-amber-400 font-bold mb-1">STRIKER </label>
                         <select id="quickSelectStriker" onchange="assignPlayerFromXI('striker', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 font-bold text-white"></select>
                     </div>
                     <div>
-                        <label class="block text-[10px] text-slate-300 font-bold mb-1">NON-STRIKER (नॉन-स्ट्राइकर)</label>
+                        <label class="block text-[10px] text-slate-300 font-bold mb-1">NON-STRIKER </label>
                         <select id="quickSelectNonStriker" onchange="assignPlayerFromXI('nonStriker', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 font-bold text-white"></select>
                     </div>
                     <div>
-                        <label class="block text-[10px] text-rose-400 font-bold mb-1">BOWLER (गेंदबाज़)</label>
+                        <label class="block text-[10px] text-rose-400 font-bold mb-1">BOWLER </label>
                         <select id="quickSelectBowler" onchange="assignPlayerFromXI('bowler', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 font-bold text-white"></select>
                     </div>
                 </div>
@@ -725,14 +725,14 @@ button:active{transform:scale(.96)}
                     <option value="LBW">LBW</option>
                     <option value="RUN OUT">Run Out</option>
                     <option value="STUMPED">Stumped</option><option value="HIT WICKET">Hit Wicket</option><option value="RETIRED HURT">Retired Hurt</option>
-                </select><select id="outWho" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 text-white"><option value="s">Striker out</option><option value="n">Non-striker out (run out)</option></select><select id="outBall" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 text-white"><option value="L">Normal ball</option><option value="WD">Wide par</option><option value="NB">No ball par</option></select><select id="outRuns" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 text-white"><option value="0">Run out se pehle 0 run</option><option value="1">Run out se pehle 1 run</option><option value="2">Run out se pehle 2 run</option><option value="3">Run out se pehle 3 run</option></select>
+                </select><select id="outWho" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 text-white"><option value="s">Striker out</option><option value="n">Non-striker out (run out)</option></select><select id="outBall" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 text-white"><option value="L">Normal ball</option><option value="WD">On a wide</option><option value="NB">On a no ball</option></select><select id="outRuns" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 text-white"><option value="0">0 run(s) before run out</option><option value="1">1 run(s) before run out</option><option value="2">2 run(s) before run out</option><option value="3">3 run(s) before run out</option></select>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-400 mb-1">PICK FROM PLAYING XI (वैकल्पिक)</label>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">PICK FROM PLAYING XI (optional)</label>
                 <select id="wicketXiSelect" onchange="document.getElementById('newBatterInput').value = this.value" class="w-full mb-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-amber-300"></select>
                 <label class="block text-[11px] font-bold text-slate-400 mb-1">NEW BATSMAN NAME</label>
                 <input id="newBatterInput" type="text" placeholder="e.g. SURYA" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold uppercase text-white">
-<input id="fielderInput" type="text" placeholder="Fielder ka naam (catch / stumping)" class="w-full mt-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-bold uppercase text-white">
+<input id="fielderInput" type="text" placeholder="Fielder name (catch / stumping)" class="w-full mt-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-bold uppercase text-white">
             </div>
             <button onclick="confirmWicket()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm">
                 Confirm Wicket
@@ -768,10 +768,10 @@ button:active{transform:scale(.96)}
                 <button onclick="closeModal('bowlerModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div>
-                <label class="block text-[11px] font-bold text-slate-400 mb-1">PREVIOUS BOWLERS (ताकि पिछले ओवर के रन/विकेट बने रहें)</label>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">PREVIOUS BOWLERS (keeps their runs and wickets)</label>
                 <div id="bowlerStatsList" class="space-y-1.5 max-h-36 overflow-y-auto mb-2.5"></div>
 
-                <label class="block text-[11px] font-bold text-slate-400 mb-1">PICK FROM PLAYING XI (वैकल्पिक)</label>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">PICK FROM PLAYING XI (optional)</label>
                 <select id="bowlerXiSelect" onchange="document.getElementById('newBowlerInput').value = this.value" class="w-full mb-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-blue-300"></select>
 
                 <label class="block text-[11px] font-bold text-slate-400 mb-1">BOWLER NAME</label>
@@ -896,15 +896,15 @@ button:active{transform:scale(.96)}
         window.addEventListener('storage', e => { if (e.key === 'criccast_logo') { logo = e.newValue || ''; showLogo(); } });
         window.uploadLogo = function(input) {
             const f = input.files && input.files[0]; if (!f) return;
-            if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type) || f.size > 5 * 1024 * 1024) { showToast('PNG/JPG/WEBP image 5MB se chhoti honi chahiye', 'warn'); input.value = ''; return; }
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type) || f.size > 5 * 1024 * 1024) { showToast('Use a PNG/JPG/WEBP image under 5MB', 'warn'); input.value = ''; return; }
             const img = new Image(), url = URL.createObjectURL(f);
             img.onload = () => {
                 const k = Math.min(1, 220 / Math.max(img.width, img.height)), c = document.createElement('canvas');
                 c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
                 c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                URL.revokeObjectURL(url); saveLogo(c.toDataURL('image/png'), true); showToast('Logo lag gaya', 'success');
+                URL.revokeObjectURL(url); saveLogo(c.toDataURL('image/png'), true); showToast('Logo added', 'success');
             };
-            img.onerror = () => { URL.revokeObjectURL(url); showToast('Image padh nahi paaye', 'warn'); };
+            img.onerror = () => { URL.revokeObjectURL(url); showToast('Could not read the image', 'warn'); };
             img.src = url; input.value = '';
         };
         window.removeLogo = () => saveLogo('', true);
@@ -946,7 +946,7 @@ button:active{transform:scale(.96)}
                             const sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : '0.0';
                             return `<div class="sc-bat-row ${b.live ? 'live' : ''}"><span>${b.live ? '★ ' : ''}${esc(b.name)}</span><span class="how">${esc(b.how)}</span><span class="r-num">${b.runs}</span><span class="num">${b.balls}</span><span class="num">${b.fours || 0}</span><span class="num">${b.sixes || 0}</span><span class="sr-num">${sr}</span></div>`;
                         }).join('')}
-                        ${squad.slice(0, 4).map(n => `<div class="sc-bat-row"><span style="color:#64748b">${esc(n)}</span><span class="how">YET TO BAT</span><span class="num">-</span><span class="num">-</span><span class="num">-</span><span class="num">-</span><span class="num">-</span></div>`).join('')}
+                        ${squad.map(n => `<div class="sc-bat-row"><span style="color:#64748b">${esc(n)}</span><span class="how">YET TO BAT</span><span class="num">-</span><span class="num">-</span><span class="num">-</span><span class="num">-</span><span class="num">-</span></div>`).join('')}
                     </div>
                     <div class="sc-foot"><span>EXTRAS: ${extras}</span><span>CRR: ${crr}</span><span class="sc-foot-pill">TOTAL ${d.runs}/${d.wickets} (${formatOvers(d.balls)})</span></div>`;
             } else {
@@ -975,7 +975,7 @@ button:active{transform:scale(.96)}
             layer.innerHTML = `<div class="sc font-sports${fresh ? ' in' : ''}">${h}</div>`;
             layer.classList.remove('hidden');
             const el = layer.firstChild;
-            const hgt = el.offsetHeight || 600; el.style.transform = `scale(${Math.min((layer.clientWidth || 1040) / 1040, (layer.clientHeight || 600) / hgt, 1.4) * 0.94})`;
+            const hgt = el.offsetHeight || 600; el.style.transform = `scale(${Math.min((layer.clientWidth || 1040) * 0.68 / 1040, (layer.clientHeight || 600) * 0.85 / hgt)})`;
         }
         new ResizeObserver(() => renderCard()).observe(document.getElementById('overlayCanvas'));
         window.showCard = function(type) {
@@ -987,7 +987,7 @@ button:active{transform:scale(.96)}
             ensureSquadsExist();
             matchState.card = { show: false };
             matchState.lineup = { id: Date.now() + '_' + t, team: t, show: true };
-            pushStateToCloud(); showToast('Playing XI overlay par aa raha hai', 'success');
+            pushStateToCloud(); showToast('Showing Playing XI on overlay', 'success');
         };
         window.hideLineup = function() {
             matchState.lineup = { ...(matchState.lineup || {}), show: false };
@@ -995,7 +995,7 @@ button:active{transform:scale(.96)}
         };
         function hideLineupLayer() {
             const layer = document.getElementById('lineupLayer');
-            layer.classList.add('xi-out');
+            layer.classList.add('xi-out'); setTimeout(() => document.body.classList.remove('xi'), 600);
             setTimeout(() => { layer.classList.add('hidden'); layer.classList.remove('xi-out'); }, 600);
         }
         function renderLineup() {
@@ -1012,7 +1012,7 @@ button:active{transform:scale(.96)}
             const name = l.team === 'A' ? matchState.batTeam : matchState.bowlTeam;
             layer.innerHTML = `<div class="xi-panel"><div class="xi-head font-sports"><span>PLAYING XI</span><b>${esc(name)}</b></div>
                 <div class="xi-grid font-sports">${list.map((pl, i) => `<div class="xi-row" style="animation-delay:${(0.35 + i * 0.13).toFixed(2)}s"><span class="xi-no">${i + 1}</span>${photoHTML(pl, 'xi-av')}<span class="xi-name">${esc(pl)}</span></div>`).join('')}</div></div>`;
-            layer.classList.remove('hidden', 'xi-out');
+            layer.classList.remove('hidden', 'xi-out'); document.body.classList.add('xi');
             clearTimeout(lineupTimer); lineupTimer = setTimeout(hideLineupLayer, 16000);
         }
         function setupKeyboard() {
@@ -1364,11 +1364,11 @@ function pushStateToCloud() {
   const V = id => document.getElementById(id).value;
   const m = matchState, type = V('wicketTypeSelect'), ball = V('outBall'), runOut = type === 'RUN OUT';
   const runs = runOut ? +V('outRuns') : 0;
-  if (ball === 'WD' && !['RUN OUT','STUMPED','HIT WICKET'].includes(type)) { showToast('Wide par sirf run out, stumping ya hit wicket', 'warn'); return; }
-  if ((ball === 'NB' || m.freeHit) && !runOut) { showToast('No ball / free hit par sirf Run Out', 'warn'); return; }
+  if (ball === 'WD' && !['RUN OUT','STUMPED','HIT WICKET'].includes(type)) { showToast('On a wide: only run out, stumping or hit wicket', 'warn'); return; }
+  if ((ball === 'NB' || m.freeHit) && !runOut) { showToast('No ball / free hit: only Run Out', 'warn'); return; }
   const next = (V('newBatterInput') || 'NEW BATTER').trim().toUpperCase();
   m.retired = m.retired || {};
-  if (next !== 'NEW BATTER' && (m.batters.some(x => x.name === next) || (m.fow || []).some(x => x.name === next))) { showToast('Ye batter already khel raha hai ya out hai', 'warn'); return; }
+  if (next !== 'NEW BATTER' && (m.batters.some(x => x.name === next) || (m.fow || []).some(x => x.name === next))) { showToast('This batter is already in or out', 'warn'); return; }
   const incoming = () => { const old = m.retired[next]; delete m.retired[next]; return old || { name: next, runs: 0, balls: 0, fours: 0, sixes: 0 }; };
   if (type === 'RETIRED HURT') {
     closeModal('wicketModal'); saveUndoSnapshot();
@@ -1404,7 +1404,7 @@ function renderBowlerStatsList() {
             syncActiveBowlerToMap();
             const bowlersArr = Object.values(matchState.bowlers || {});
             if (bowlersArr.length === 0) {
-                listEl.innerHTML = `<div class="text-xs text-slate-400">Abhi tak koi bowler record nahi hai.</div>`;
+                listEl.innerHTML = `<div class="text-xs text-slate-400">No bowler records yet.</div>`;
                 return;
             }
             listEl.innerHTML = bowlersArr.map(b => {
@@ -1436,7 +1436,7 @@ function renderBowlerStatsList() {
             const rawInput = document.getElementById('newBowlerInput').value.trim().toUpperCase();
             const xiSelected = (document.getElementById('bowlerXiSelect').value || "").trim().toUpperCase();
             const name = rawInput || xiSelected || (matchState.bowler && matchState.bowler.name) || "BOWLER";
-            if (matchState.legalBalls > 0 && matchState.legalBalls % 6 === 0 && name === matchState.bowler.name) { showToast('Ek bowler lagatar 2 over nahi daal sakta', 'warn'); return; }
+            if (matchState.legalBalls > 0 && matchState.legalBalls % 6 === 0 && name === matchState.bowler.name) { showToast('A bowler cannot bowl 2 overs in a row', 'warn'); return; }
  closeModal('bowlerModal');
             saveUndoSnapshot();
             switchToBowlerPreserveStats(name);
@@ -1587,7 +1587,7 @@ function renderBowlerStatsList() {
             if (!grid) return;
             const list = activeSquadTab === 'A' ? matchState.squads.teamA : matchState.squads.teamB;
             const teamLabel = activeSquadTab === 'A' ? (matchState.batTeam || 'TEAM A') : (matchState.bowlTeam || 'TEAM B');
-            document.getElementById('squadSaveStatus').textContent = `${teamLabel} के 11 खिलाड़ी (${activeSquadTab === 'A' ? 'Team A' : 'Team B'})`;
+            document.getElementById('squadSaveStatus').textContent = `${teamLabel} - 11 players (${activeSquadTab === 'A' ? 'Team A' : 'Team B'})`;
 
             grid.innerHTML = list.map((player, idx) => `
                 <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1">
@@ -1673,7 +1673,7 @@ function renderBowlerStatsList() {
             saveUndoSnapshot();
             const cleanName = playerName.trim().toUpperCase();
  if (role !== 'bowler') { const i = role === 'striker' ? matchState.strikerIndex : 1 - matchState.strikerIndex;
-  if (matchState.batters[i].balls || matchState.batters[i].runs) { showToast('Ye batter khel chuka hai. OUT use karein', 'warn'); populateQuickSelectDropdowns(); return; } }
+  if (matchState.batters[i].balls || matchState.batters[i].runs) { showToast('This batter has already batted. Use OUT', 'warn'); populateQuickSelectDropdowns(); return; } }
             if (role === 'striker') {
                 matchState.batters[matchState.strikerIndex].name = cleanName;
             } else if (role === 'nonStriker') {
@@ -1811,10 +1811,14 @@ function renderBowlerStatsList() {
                 renderEventAnimation(s.lastEvent);
             }
             renderLineup();
+ ['ovBatter1Name','ovBatter2Name','ovBatTeam','ovBowlTeam','ovBowlerName'].forEach(id => { const x = document.getElementById(id); x.style.fontSize = ''; x.style.overflow = 'visible'; x.style.whiteSpace = 'nowrap';
+  const max = /Team/.test(id) ? 6 : 9, n = x.textContent.length;
+  if (n > max) x.style.fontSize = (parseFloat(getComputedStyle(x).fontSize) * Math.max(0.55, max / n) || 12) + 'px'; });
  const chase = s.innings === 2 && s.target > 0, over = chase && (s.runs >= s.target || ballsRemaining === 0 || s.wickets >= (s.maxW || 10));
  const need = !chase ? '' : over ? eqMain.textContent : `NEED ${runsNeeded} RUN${runsNeeded === 1 ? '' : 'S'} IN ${ballsRemaining} BALL${ballsRemaining === 1 ? '' : 'S'}`;
  if (chase) { eqMain.textContent = need; document.getElementById('ovTickerText').textContent = s.freeHit ? 'FREE HIT' : `TARGET ${s.target}`; }
- eqMain.style.fontSize = chase ? 'clamp(18px,3vw,34px)' : '';
+ eqMain.classList.toggle('need', chase && !over);
+ if (chase && !over) eqMain.innerHTML = `NEED <b>${runsNeeded}</b> RUN${runsNeeded === 1 ? '' : 'S'} IN <b>${ballsRemaining}</b> BALL${ballsRemaining === 1 ? '' : 'S'}`;
  const sn = document.getElementById('scNeed'); sn.textContent = need; sn.classList.toggle('hidden', !chase);
  document.getElementById('squadTabA').textContent = s.batTeam; document.getElementById('squadTabB').textContent = s.bowlTeam;
  document.querySelectorAll('[data-xi]').forEach(x => x.textContent = (x.dataset.xi === 'A' ? s.batTeam : s.bowlTeam) + ' Playing XI');
@@ -2061,41 +2065,47 @@ function checkPinInput(el){
   const saved = localStorage.getItem('criccast_pin') || '';
   if(!saved){ document.getElementById('lock').classList.add('hidden'); return; }
   if(el.value === saved){ document.getElementById('pinErr').textContent=''; document.getElementById('lock').classList.add('hidden'); el.value=''; }
-  else if(el.value.length >= 4){ document.getElementById('pinErr').textContent='गलत PIN'; }
+  else if(el.value.length >= 4){ document.getElementById('pinErr').textContent='Wrong PIN'; }
   else { document.getElementById('pinErr').textContent=''; }
 }
 </script>
 <script>
-function setPin(){const v=document.getElementById('pinNew').value.trim();if(v&&!/^\d{4}$/.test(v)){showToast('4 digit PIN daalein','warn');return}localStorage.setItem('criccast_pin',v);showToast(v?'PIN lag gaya':'PIN hata diya','success')}
+function setPin(){const v=document.getElementById('pinNew').value.trim();if(v&&!/^\d{4}$/.test(v)){showToast('Enter a 4 digit PIN','warn');return}localStorage.setItem('criccast_pin',v);showToast(v?'PIN set':'PIN removed','success')}
 try{if(localStorage.getItem('criccast_pin')&&!/mode=overlay/.test(location.search))document.getElementById('lock').classList.remove('hidden')}catch(e){}
 window.penalty=function(){saveUndoSnapshot();matchState.runs+=5;matchState.thisOver=matchState.thisOver||[];matchState.thisOver.push('5P');pushStateToCloud();showToast('+5 penalty','info')};
 try{photos=JSON.parse(localStorage.getItem('criccast_photos'))||{}}catch(e){}
 function sendPhotos(){if(mqttClient&&mqttClient.connected&&currentTopic)mqttClient.publish(currentTopic+'/photos',JSON.stringify(photos),{qos:1,retain:true})}
-function uploadPhoto(input){const n=pKey(document.getElementById('phName').value),f=input.files&&input.files[0];if(!f)return;if(!n){showToast('Pehle naam likhein','warn');input.value='';return}if(f.size>5*1024*1024){showToast('Photo 5MB se chhoti honi chahiye','warn');input.value='';return}
-const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,96,96);photos[n]=c.toDataURL('image/jpeg',.75);try{localStorage.setItem('criccast_photos',JSON.stringify(photos))}catch(e){}sendPhotos();renderAllUI();showToast('Photo lag gayi','success');URL.revokeObjectURL(u)};img.onerror=()=>{URL.revokeObjectURL(u);showToast('Photo load nahi hui','warn')};img.src=u;input.value=''}
+function uploadPhoto(input){const n=pKey(document.getElementById('phName').value),f=input.files&&input.files[0];if(!f)return;if(!n){showToast('Enter a name first','warn');input.value='';return}if(f.size>5*1024*1024){showToast('Photo must be under 5MB','warn');input.value='';return}
+const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,96,96);photos[n]=c.toDataURL('image/jpeg',.75);try{localStorage.setItem('criccast_photos',JSON.stringify(photos))}catch(e){}sendPhotos();renderAllUI();showToast('Photo added','success');URL.revokeObjectURL(u)};img.onerror=()=>{URL.revokeObjectURL(u);showToast('Photo did not load','warn')};img.src=u;input.value=''}
 </script>
 <style>
 body[data-theme="navy"] .tv-lower-frame{background:#0b1a3a;border-color:#f59e0b}
 body[data-theme="green"] .tv-lower-frame{background:#064e3b;border-color:#fde68a}
 body[data-theme="navy"] .tv-ticker-bar,body[data-theme="green"] .tv-ticker-bar{background:#e2e8f0}
 </style>
-<div id="remote" class="hidden fixed inset-0 bg-slate-950 overflow-y-auto p-3" style="z-index:46"><div class="max-w-md mx-auto space-y-3 text-white"><div class="flex justify-between items-center"><h2 class="text-xl font-bold">YouTube Live controls</h2><button class="b" style="width:auto" onclick="document.getElementById('remote').classList.add('hidden')">Wapas</button></div><section><h3>TV par dikhayein</h3><div class="g"><button class="b" onclick="act(()=>showCard('bat'))">Batting card</button><button class="b" onclick="act(()=>showCard('bowl'))">Bowling card</button><button class="b" onclick="act(()=>matchState.first?firstCard('bat'):showToast('1st innings abhi chal rahi hai','warn'))">1st inn batting</button><button class="b" onclick="act(()=>matchState.first?firstCard('bowl'):showToast('1st innings abhi chal rahi hai','warn'))">1st inn bowling</button><button class="b" onclick="act(()=>showCard('summary'))">Match summary</button><button class="b" data-xi="A" onclick="act(()=>showLineup('A'))">XI</button><button class="b" data-xi="B" onclick="act(()=>showLineup('B'))">XI</button></div><button class="b" style="background:#b91c1c" onclick="act(()=>{hideCard();hideLineup()})">Sab hide karein</button></section><section><h3>Break card</h3><input id="lvTitle" placeholder="Heading"><textarea id="lvText" rows="3" placeholder="Text"></textarea><button class="b" onclick="act(()=>{saveLive();showCard('break')})">Break card dikhayein</button></section><section><h3>Settings</h3><label>Overlay delay (second)<input id="lvDelay" type="number" min="0" max="60"></label><label>All out wicket<input id="lvMaxW" type="number" min="1" max="10"></label><select id="lvTheme"><option value="">White design</option><option value="navy">Navy design</option><option value="green">Green design</option></select><select id="lvSound"><option value="1">Sound on</option><option value="">Sound off</option></select><button class="b" onclick="act(()=>{saveLive();pushStateToCloud();showToast('Save ho gaya','success')})">Settings save karein</button></section></div></div>
+<div id="remote" class="hidden fixed inset-0 bg-slate-950 overflow-y-auto p-3" style="z-index:46"><div class="max-w-md mx-auto space-y-3 text-white"><div class="flex justify-between items-center"><h2 class="text-xl font-bold">YouTube Live controls</h2><button class="b" style="width:auto" onclick="document.getElementById('remote').classList.add('hidden')">Back</button></div><section><h3>Show on TV</h3><div class="g"><button class="b" onclick="act(()=>showCard('bat'))">Batting card</button><button class="b" onclick="act(()=>showCard('bowl'))">Bowling card</button><button class="b" onclick="act(()=>matchState.first?firstCard('bat'):showToast('1st innings is still in progress','warn'))">1st inn batting</button><button class="b" onclick="act(()=>matchState.first?firstCard('bowl'):showToast('1st innings is still in progress','warn'))">1st inn bowling</button><button class="b" onclick="act(()=>showCard('summary'))">Match summary</button><button class="b" data-xi="A" onclick="act(()=>showLineup('A'))">XI</button><button class="b" data-xi="B" onclick="act(()=>showLineup('B'))">XI</button></div><button class="b" style="background:#b91c1c" onclick="act(()=>{hideCard();hideLineup()})">Hide all</button></section><section><h3>Break card</h3><input id="lvTitle" placeholder="Heading"><textarea id="lvText" rows="3" placeholder="Text"></textarea><button class="b" onclick="act(()=>{saveLive();showCard('break')})">Show break card</button></section><section><h3>Settings</h3><label>Overlay delay (second)<input id="lvDelay" type="number" min="0" max="60"></label><label>All out wicket<input id="lvMaxW" type="number" min="1" max="10"></label><select id="lvTheme"><option value="">White design</option><option value="navy">Navy design</option><option value="green">Green design</option></select><select id="lvSound"><option value="1">Sound on</option><option value="">Sound off</option></select><button class="b" onclick="act(()=>{saveLive();pushStateToCloud();showToast('Saved','success')})">Save settings</button></section></div></div>
 <style>#remote input,#remote textarea{color:#000;background:#fff;border-radius:8px;padding:10px;width:100%}</style>
 <script>
 const $=id=>document.getElementById(id);
 function openRemote(){const L=matchState.live||{};$('lvTitle').value=L.title||'';$('lvText').value=L.text||'';$('lvDelay').value=L.delay||0;$('lvMaxW').value=matchState.maxW||10;$('lvTheme').value=L.theme||'';$('lvSound').value=L.sound===''?'':'1';$('remote').classList.remove('hidden')}
 function saveLive(){matchState.maxW=Math.max(1,Math.min(10,+$('lvMaxW').value||10));matchState.live={title:$('lvTitle').value,text:$('lvText').value,delay:Math.max(0,Math.min(60,+$('lvDelay').value||0)),theme:$('lvTheme').value,sound:$('lvSound').value}}
-function act(fn){if(!matchState.updatedAt){showToast('Pehle Room se score aane dein','warn');return}fn()}
+function act(fn){if(!matchState.updatedAt){showToast('Wait for the score from the room','warn');return}fn()}
 let ac;
 function playSound(type){if(initialMode!=='overlay'||(matchState.live||{}).sound==='')return;const n={FOUR:[523,659,784],SIX:[523,659,784,1047],WICKET:[392,294,196]}[type];if(!n)return;
 try{ac=ac||new AudioContext();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
 </script>
-<div id="innBar" class="hidden fixed left-3 right-3 bottom-4 rounded-xl p-3 bg-amber-500 text-slate-950 font-bold text-center" style="z-index:44"><button class="w-full py-3" onclick="document.getElementById('innBar').classList.add('hidden');startSecondInnings()">Innings khatam. 2nd innings shuru karein</button></div>
+<div id="innBar" class="hidden fixed left-3 right-3 bottom-4 rounded-xl p-3 bg-amber-500 text-slate-950 font-bold text-center" style="z-index:44"><button class="w-full py-3" onclick="document.getElementById('innBar').classList.add('hidden');startSecondInnings()">Innings over. Start 2nd innings</button></div>
 <script>
 function afterScore(){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
 document.getElementById('innBar').classList.toggle('hidden',!(matchState.innings===1&&isInningsOver()))}
 </script>
 <style>#remote section{background:#0f172a;border:1px solid #334155;border-radius:14px;padding:12px;display:grid;gap:8px}#remote h3{font-weight:700;color:#fbbf24}#remote .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}#remote .b{width:100%;min-height:52px;border-radius:10px;background:#1e40af;color:#fff;font-weight:700;padding:8px 14px}#remote select{min-height:46px;border-radius:8px;color:#000;padding:0 8px}</style>
 <script>function firstCard(t){matchState.lineup={show:false};matchState.card={id:Date.now()+'f'+t,type:t,first:true,show:true};pushStateToCloud()}</script>
+<style>
+#ovEquationMain.need{background:#0b1a3a;color:#fff;font-size:clamp(11px,1.5vw,15px);font-weight:700;letter-spacing:.06em;line-height:1.5;padding:1px 14px;border-radius:999px;border:1px solid #facc15}
+#ovEquationMain.need b{color:#facc15;font-size:1.3em;margin:0 2px}
+#scNeed{background:#0b1a3a;color:#fff;border:1px solid #facc15;font-size:.9rem;padding:4px}
+</style>
+<style>.sc-bat-row{padding-top:2px!important;padding-bottom:2px!important;font-size:19px!important;min-height:0!important}.sc-bat-row span{font-size:inherit!important}body.xi .tv-lower-frame{visibility:hidden}</style>
 </body>
 </html>
